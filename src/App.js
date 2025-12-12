@@ -1,24 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { ProfileProvider } from "./context/ProfileContext";
+import CreateProfile from "./pages/CreateProfile";
+import EditProfile from "./pages/EditProfile";
+import ViewProfile from "./pages/ViewProfile";
+import "./App.css";
 
 function App() {
+  const [page, setPage] = useState("create");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ProfileProvider>
+      <div className="container">
+        <h1>Profile Manager</h1>
+        <div className="nav-buttons">
+          <button onClick={() => setPage("create")}>Create Profile</button>
+          <button onClick={() => setPage("edit")}>Edit Profile</button>
+          <button onClick={() => setPage("view")}>View Profile</button>
+        </div>
+        {page === "create" && <CreateProfile />}
+        {page === "edit" && <EditProfile />}
+        {page === "view" && <ViewProfile />}
+      </div>
+    </ProfileProvider>
   );
 }
 
